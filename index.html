@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAYFLOW — Personal Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>DAYFLOW</h2>
+                <span>Personal workspace</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="overview">
+                <span>◫</span> Overview
+            </button>
+            <button class="nav-item" data-page="tasks">
+                <span>☑</span> My Tasks
+            </button>
+            <button class="nav-item" data-page="planner">
+                <span>▦</span> Planner
+            </button>
+            <button class="nav-item" data-page="habits">
+                <span>↗</span> Habits
+            </button>
+            <button class="nav-item" data-page="notes">
+                <span>▤</span> Notes
+            </button>
+            <button class="nav-item" data-page="focus">
+                <span>◷</span> Focus Room
+            </button>
+            <button class="nav-item" data-page="goals">
+                <span>◎</span> Goals
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">✦</div>
+                <h3>Your personal space.</h3>
+                <p>Organize your day. Build your future.</p>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle">
+                <span>◐</span>
+                <span>Change appearance</span>
+            </button>
+
+            <div class="profile">
+                <div class="avatar">AX</div>
+                <div class="profile-info">
+                    <strong>Abdulla X.</strong>
+                    <span>Personal account</span>
+                </div>
+                <span class="profile-dots">•••</span>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace /</span>
+                <span id="pageName">Overview</span>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-chip" id="todayDate"></div>
+                <div class="avatar small">AX</div>
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW PAGE -->
+        <section class="page active" id="overview">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                    <h1 id="greeting">Good morning, Abdulla 👋</h1>
+                    <p class="welcome-sub">Make today count. Small steps, big results.</p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="blue-orb"></div>
+                    <div class="orb-ring"></div>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Tasks completed</span>
+                        <span class="stat-icon blue">✓</span>
+                    </div>
+                    <h2 id="completedCount">0</h2>
+                    <p>Out of <span id="totalCount">0</span> tasks</p>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="taskProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Daily progress</span>
+                        <span class="stat-icon purple">↗</span>
+                    </div>
+                    <h2 id="progressPercent">0%</h2>
+                    <p>Keep moving forward</p>
+                    <div class="progress-track">
+                        <div class="progress-fill purple-fill" id="dailyProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Habits today</span>
+                        <span class="stat-icon cyan">◎</span>
+                    </div>
+                    <h2 id="habitCount">0/0</h2>
+                    <p>Consistency is everything</p>
+                    <div class="progress-track">
+                        <div class="progress-fill cyan-fill" id="habitProgress"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Focus time</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+                    <h2 id="focusHours">0 min</h2>
+                    <p>Today's focused time</p>
+                </div>
+
+            </div>
+
+
+            <!-- MAIN GRID -->
+            <div class="dashboard-grid">
+
+                <!-- TASKS -->
+                <div class="panel tasks-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's tasks</h3>
+                            <p>Stay focused on what matters.</p>
+                        </div>
+                        <button class="text-button" data-open="tasks">View all →</button>
+                    </div>
+
+                    <div class="quick-add">
+                        <input id="quickTaskInput" type="text" placeholder="Add a new task...">
+                        <button id="quickAddBtn">+</button>
+                    </div>
+
+                    <div class="task-list" id="overviewTaskList"></div>
+                </div>
+
+
+                <!-- SCHEDULE -->
+                <div class="panel schedule-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Daily schedule</h3>
+                            <p>Plan your time wisely.</p>
+                        </div>
+                        <span class="panel-badge">TODAY</span>
+                    </div>
+
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <span class="schedule-time">08:00</span>
+                            <div class="schedule-dot blue-dot"></div>
+                            <div class="schedule-content">
+                                <strong>Morning routine</strong>
+                                <span>Start your day</span>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">10:00</span>
+                            <div class="schedule-dot purple-dot"></div>
+                            <div class="schedule-content">
+                                <strong>Study session</strong>
+                                <span>IELTS / SAT</span>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">14:00</span>
+                            <div class="schedule-dot cyan-dot"></div>
+                            <div class="schedule-content">
+                                <strong>Coding</strong>
+                                <span>Build something new</span>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">18:00</span>
+                            <div class="schedule-dot orange-dot"></div>
+                            <div class="schedule-content">
+                                <strong>Personal time</strong>
+                                <span>Relax & recharge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- HABITS -->
+                <div class="panel habits-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Daily habits</h3>
+                            <p>Build your consistency.</p>
+                        </div>
+                        <button class="text-button" data-open="habits">Manage →</button>
+                    </div>
+
+                    <div id="overviewHabits"></div>
+                </div>
+
+
+                <!-- FOCUS -->
+                <div class="panel focus-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Focus session</h3>
+                            <p>Deep work. No distractions.</p>
+                        </div>
+                        <span class="panel-badge">POMODORO</span>
+                    </div>
+
+                    <div class="mini-timer">
+                        <div class="timer-circle">
+                            <span id="miniTimer">25:00</span>
+                            <small>FOCUS</small>
+                        </div>
+                    </div>
+
+                    <button class="primary-button full-button" data-open="focus">
+                        Start focusing →
+                    </button>
+                </div>
+
+
+                <!-- NOTES -->
+                <div class="panel notes-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick notes</h3>
+                            <p>Capture your thoughts.</p>
+                        </div>
+                        <button class="text-button" data-open="notes">Open →</button>
+                    </div>
+
+                    <textarea id="quickNotes" placeholder="Write something you don't want to forget..."></textarea>
+                    <span class="save-indicator" id="notesStatus">Saved automatically</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASKS PAGE -->
+        <section class="page" id="tasks">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">GET THINGS DONE</p>
+                    <h1>My Tasks</h1>
+                    <p class="welcome-sub">Manage everything you need to do.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="taskForm" class="task-form">
+
+                    <input type="text" id="taskInput" placeholder="What needs to be done?" required>
+
+                    <select id="taskCategory">
+                        <option value="Study">Study</option>
+                        <option value="Coding">Coding</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="taskPriority">
+                        <option value="Medium">Medium priority</option>
+                        <option value="High">High priority</option>
+                        <option value="Low">Low priority</option>
+                    </select>
+
+                    <input type="date" id="taskDeadline">
+
+                    <button class="primary-button" type="submit">+ Add task</button>
+
+                </form>
+
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <div id="fullTaskList" class="full-task-list"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PLANNER PAGE -->
+        <section class="page" id="planner">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">PLAN YOUR TIME</p>
+                    <h1>Weekly planner</h1>
+                    <p class="welcome-sub">A clear plan creates a clear mind.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="week-navigation">
+                    <button id="prevWeek">←</button>
+                    <h3 id="weekLabel"></h3>
+                    <button id="nextWeek">→</button>
+                    <button id="currentWeek">Today</button>
+                </div>
+
+                <div id="weekCalendar" class="week-calendar"></div>
+            </div>
+
+            <div class="panel planner-tasks">
+                <h3>Tasks for selected day</h3>
+                <p id="selectedDateLabel"></p>
+                <div id="plannerTaskList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- HABITS PAGE -->
+        <section class="page" id="habits">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">BECOME CONSISTENT</p>
+                    <h1>Habit tracker</h1>
+                    <p class="welcome-sub">You don't need to be perfect. Just keep showing up.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="habitForm" class="habit-form">
+                    <input id="habitInput" placeholder="Add a new habit..." required>
+                    <button type="submit" class="primary-button">+ Add habit</button>
+                </form>
+
+                <div id="fullHabitList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- NOTES PAGE -->
+        <section class="page" id="notes">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">YOUR IDEAS</p>
+                    <h1>Notes</h1>
+                    <p class="welcome-sub">Write down your thoughts, plans and ideas.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <textarea id="fullNotes" class="big-notes" placeholder="Start writing here..."></textarea>
+                <span class="save-indicator" id="fullNotesStatus">Saved automatically</span>
+            </div>
+
+        </section>
+
+
+        <!-- FOCUS PAGE -->
+        <section class="page" id="focus">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">DEEP WORK</p>
+                    <h1>Focus room</h1>
+                    <p class="welcome-sub">One thing at a time. Give it your full attention.</p>
+                </div>
+            </div>
+
+            <div class="panel focus-room">
+                <div class="focus-modes">
+                    <button class="mode-btn active" data-minutes="25">Focus 25</button>
+                    <button class="mode-btn" data-minutes="5">Short break</button>
+                    <button class="mode-btn" data-minutes="15">Long break</button>
+                </div>
+
+                <div class="big-timer-circle">
+                    <span id="mainTimer">25:00</span>
+                    <small id="timerLabel">TIME TO FOCUS</small>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startTimer" class="primary-button">▶ Start</button>
+                    <button id="resetTimer" class="secondary-button">↻ Reset</button>
+                </div>
+
+                <p class="focus-message" id="focusMessage">Ready when you are.</p>
+            </div>
+
+        </section>
+
+
+        <!-- GOALS PAGE -->
+        <section class="page" id="goals">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">THINK BIG</p>
+                    <h1>Your goals</h1>
+                    <p class="welcome-sub">Turn your ambitions into actionable steps.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="goalForm" class="habit-form">
+                    <input id="goalInput" placeholder="What do you want to achieve?" required>
+                    <button class="primary-button" type="submit">+ Add goal</button>
+                </form>
+
+                <div id="goalList"></div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>DAYFLOW © 2026</span>
+            <span>Designed for your growth.</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
